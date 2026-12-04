@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReviewForge — Turn a local business&#x27;s own customer reviews into a clean…</title>
+<meta name="description" content="Turn a local business&#x27;s own customer reviews into a clean, honest one-page website it owns.">
+<link rel="canonical" href="https://warboy176.github.io/reviewforge/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="warboy176">
+<meta name="keywords" content="ai, local-business, ollama, python, reviews, small-business, static-site, website-generator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="warboy176 projects">
+<meta property="og:title" content="ReviewForge — Turn a local business&#x27;s own customer reviews into a clean…">
+<meta property="og:description" content="Turn a local business&#x27;s own customer reviews into a clean, honest one-page website it owns.">
+<meta property="og:url" content="https://warboy176.github.io/reviewforge/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ReviewForge — Turn a local business&#x27;s own customer reviews into a clean…">
+<meta name="twitter:description" content="Turn a local business&#x27;s own customer reviews into a clean, honest one-page website it owns.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "reviewforge", "description": "Turn a local business's own customer reviews into a clean, honest one-page website it owns.", "url": "https://warboy176.github.io/reviewforge/", "codeRepository": "https://github.com/warboy176/reviewforge", "author": {"@type": "Person", "name": "warboy176", "url": "https://github.com/warboy176"}, "keywords": "ai, local-business, ollama, python, reviews, small-business, static-site, website-generator"}</script>
+<style>:root{--bg:#fbfbfa;--fg:#1d2125;--muted:#5b636b;--line:#e3e5e8;--card:#ffffff;--accent:#1f6f5c;--code:#f2f3f4}
+@media (prefers-color-scheme: dark){:root{--bg:#121416;--fg:#e6e8ea;--muted:#a2a9b0;--line:#2a2f34;--card:#1a1d20;--accent:#6fd3b8;--code:#1e2226}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.top nav{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top nav a{text-decoration:none}
+.top nav span{color:var(--muted);font-weight:500}
+main{max-width:860px;margin:0 auto;padding:28px 16px 48px}
+.hero h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2;margin:0 0 10px}
+.lede{font-size:1.12rem;color:var(--muted);margin:0 0 18px}
+.btn{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;font-weight:600;margin:0 8px 8px 0}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.readme{margin-top:26px;border-top:1px solid var(--line);padding-top:8px;overflow-wrap:anywhere}
+.readme img{max-width:100%;height:auto}
+.readme h2{margin-top:2em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+.readme pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto;line-height:1.45}
+.readme code{background:var(--code);padding:.1em .35em;border-radius:4px;font-size:.9em}.readme pre code{padding:0;background:none}
+.readme table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}
+.readme th,.readme td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.readme blockquote{margin:0;padding:0 14px;border-left:4px solid var(--line);color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:18px 16px;text-align:center;color:var(--muted);font-size:.92rem}
+footer a{margin:0 6px}</style>
+</head>
+<body>
+<header class="top"><nav><a href="https://warboy176.github.io/">warboy176</a> <span>/ reviewforge</span></nav><a class="btn" href="https://github.com/warboy176/reviewforge">GitHub</a></header>
+<main>
+<section class="hero">
+<h1>ReviewForge</h1>
+<p class="lede">Turn a local business&#x27;s own customer reviews into a clean, honest one-page website it owns.</p>
+<p><a class="btn primary" href="https://github.com/warboy176/reviewforge">View the source on GitHub</a><a class="btn" href="https://warboy176.github.io/">All warboy176 projects</a></p>
+</section>
+<article class="readme">
+<p><strong>Turn a local business's own customer reviews into a clean, honest one-page
+website it owns.</strong></p>
+<p>ReviewForge takes a business's details, its customer reviews and (ideally) its
+own photos, and generates a fast, accessible, static website: a hero, the
+services the reviews describe, verbatim attributed testimonials, a short
+"about" blurb, and a clear call to phone the business. Every build also writes
+a machine-readable <code>provenance.json</code> saying where each word and each image came
+from.</p>
+<p>It is built around one rule: <strong>nothing reaches the page that the input does not
+support.</strong> It cannot guarantee that on its own, so it is also built to make a
+human review easy (see <a href="#before-you-publish">Before you publish</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Supplied photos (<code>samples/business-with-photos.json</code>)</th>
+<th>Reviews only, illustrative placeholders (<code>samples/business.json</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Blue Line Plumbing sample" src="out-photos/preview.png"></td>
+<td><img alt="Summit Ridge Roofing sample" src="out/preview.png"></td>
+</tr>
+</tbody>
+</table>
+<p>Both sample businesses are <strong>fictional</strong>. See <a href="#samples">Samples</a>.</p>
+<h2>What it is (and is not)</h2>
+<ul>
+<li>It <strong>is</strong> a tool a business (or someone helping one) can use to stand up a
+  simple website from reviews and photos the business already has the right to
+  use.</li>
+<li>It is <strong>not</strong> a scraper. It has no code that fetches reviews or photos from
+  Google, Yelp or any other platform.</li>
+<li>It is <strong>not</strong> a review generator. Testimonials are verbatim excerpts of the
+  reviews you supply, with the author and rating you supply. ReviewForge cannot
+  check that a supplied review is genuine; that is on whoever supplies it.</li>
+<li>It does <strong>not</strong> pass generated pictures off as the business's work. See
+  <a href="#imagery">Imagery</a>.</li>
+<li>The marketing copy is <strong>machine-drafted</strong>. It is audited for unsupported
+  claims, but it still has to be read by a human before the site goes live.</li>
+</ul>
+<h2>Where reviews may come from</h2>
+<p>Use only reviews <strong>the business has the right to republish</strong>: reviews customers
+sent the business directly, testimonials it collected with permission, or an
+export from a platform whose terms allow republication.</p>
+<p>ReviewForge deliberately has <strong>no Google Places / Google Maps integration.</strong> A
+static site is an indefinite copy of whatever it shows, and Google's terms for
+Places content do not allow storing reviews or photos like that, and serving
+Places photos from a static page would put an API key in public HTML. The only compliant way to show live Google reviews is a client-side
+widget that fetches them at view time under Google's terms, which is out of
+scope for a static generator.</p>
+<p><strong>Do not cherry-pick.</strong> If you supply only the five best reviews out of forty,
+the page will show an average of those five. ReviewForge labels that number as
+"average of the 5 reviews shown" so it cannot read as the business's overall
+rating, but the selection itself is still yours to answer for. If the business
+has an overall rating on a platform, supply it as <code>rating_summary</code> and the hero
+shows that instead (e.g. "4.6 on Google · 40 reviews").</p>
+<h2>Copy that cannot over-claim (much)</h2>
+<p>Models invent credentials even when told not to; a 7B model wrote <em>"With over
+20 years of experience"</em> for a business whose input says nothing about its age.
+So every generated field is audited before it reaches the page. The audit looks
+for:</p>
+<ul>
+<li>years in business, decades, founding years;</li>
+<li>licensing, insurance, bonding, certification, OSHA, BBB / A+ ratings;</li>
+<li>awards and rankings: <em>best</em>, <em>leading</em>, <em>premier</em>, <em>top-rated</em>, <em>#1</em>;</li>
+<li>expertise and reputation puffery: <em>expert</em>, <em>experienced</em>, <em>professional</em>,
+  <em>trusted</em>, <em>reliable</em>, <em>high-quality</em>;</li>
+<li>availability: <em>24/7</em>, <em>emergency</em>, <em>same-day</em>;</li>
+<li>ownership: <em>family-owned</em>, <em>locally owned</em>, <em>veteran-/woman-owned</em>,
+  <em>third-generation</em>;</li>
+<li><em>eco-friendly</em>, <em>lowest price</em>, <em>price match</em>, <em>affordable</em>;</li>
+<li>guarantees, warranties, <em>lifetime</em>;</li>
+<li>percentages, star ratings, <em>hundreds / thousands / dozens</em>, and any number of
+  three or more digits;</li>
+<li>the word <strong>free</strong> — see below.</li>
+</ul>
+<p>A flagged phrase is allowed only if the same words appear in the business's own
+facts or reviews: if a customer wrote "30 years", the copy may say "30 years".
+If anything is unsupported, the draft is discarded and the model gets <strong>one
+retry</strong>, told exactly which phrases were rejected. If the retry also fails, a
+plain deterministic template is used instead (the template itself is tested
+against the same audit for many categories). <code>provenance.json</code> records every
+attempt and every rejected phrase.</p>
+<p><strong>Be clear about what this check is.</strong> It is a conservative pattern match plus a
+case-insensitive whole-phrase lookup in the input (allowing a simple
+singular/plural, so a review saying "emergency" supports "emergencies"). It stops the copy introducing
+claims the input never mentions; it does <strong>not</strong> prove anything true. A review
+saying "not the best" would "support" the word <em>best</em>. Mild, unlisted adjectives
+get through. A human still has to read the page.</p>
+<h3>"Free" is opt-in</h3>
+<p>ReviewForge never assumes a business gives anything away. The words "free
+estimate" / "free quote" (or "free" anywhere in the copy) appear only when
+<code>business.json</code> sets <code>"offers_free_estimates": true</code>. Otherwise the calls to
+action are neutral ("Call for a quote"). A review that mentions something free
+does not count: it describes one customer's experience, not an offer.</p>
+<h2>Imagery</h2>
+<p><strong>A trade website lives or dies on its pictures, and the pictures that sell
+work are photographs of the work.</strong> Put the business's own photos in
+<code>business.json</code>: the hero photo (the first, or the one with <code>"role": "hero"</code>)
+fills the top of the page and the rest become an "Our work" gallery, with the
+business's own captions kept word for word.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th><code>origin</code></th>
+<th>Where it is used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Photos the business supplied</td>
+<td><code>supplied</code></td>
+<td>hero + "Our work" gallery, captions verbatim</td>
+</tr>
+<tr>
+<td>Generated generic trade imagery</td>
+<td><code>generated</code></td>
+<td>hero backdrop + service cards only</td>
+</tr>
+</tbody>
+</table>
+<p>Generated imagery is a <strong>placeholder, not a finished product</strong>, and the rules
+for it are enforced in code:</p>
+<ul>
+<li><strong>Disclosed on the page.</strong> Whenever generated imagery is used, the footer
+  states that the images are software-generated placeholders, not photographs
+  of the business's work, and each such <code>&lt;img&gt;</code> has a
+  <code>data-illustrative="true"</code> attribute.</li>
+<li><strong>Never in "Our work".</strong> The gallery renders only business-supplied photos;
+  this is filtered in both the generator and the renderer.</li>
+<li><strong>No ownership captions.</strong> <code>is_business_own</code> is derived from <code>origin</code> and
+  cannot be overridden. A caption or alt text on a generated image that implies
+  the business did the work ("our crew", "recent job", "this home") is stripped
+  and recorded in <code>provenance.json</code>.</li>
+<li><strong>Generic by construction.</strong> Prompts describe materials, tools and distant,
+  unidentifiable work; the negative prompt rejects text, signage, house
+  numbers, plates, logos and faces.</li>
+<li><strong>No embedded metadata.</strong> Generators such as ComfyUI write their whole
+  workflow into PNG text chunks. Every image written to the output has its
+  PNG <code>tEXt</code>/<code>iTXt</code>/<code>zTXt</code>/<code>eXIf</code>/<code>tIME</code> chunks or JPEG EXIF/XMP/IPTC/comment
+  segments removed (standard library only); the generation details live in
+  <code>provenance.json</code> instead. This also strips GPS data from phone photos — note
+  that it drops the EXIF orientation flag too, so supply photos upright.</li>
+<li><strong>No logo is ever generated.</strong> A supplied logo is used as-is; otherwise the
+  page shows a typographic wordmark.</li>
+<li><strong>A missing photo is an error</strong>, never silently replaced with a generated
+  one.</li>
+</ul>
+<p>Why generated imagery is only a stopgap: it is not the business's work and
+never will be; visitors may assume otherwise even with the labels; some
+jurisdictions treat implying work you have not done as misleading advertising;
+and generative models produce artefacts. Look at every image, and ask the owner
+for five phone photos. <code>--images own-only</code> forbids generated imagery outright;
+<code>--images off</code> disables imagery entirely.</p>
+<h3>Where generation runs</h3>
+<p>ReviewForge does not ship a diffusion pipeline; it drives one you already run:</p>
+<ul>
+<li><strong><code>ComfyUIBackend</code></strong> (default) — a running
+  <a href="https://github.com/comfyanonymous/ComfyUI">ComfyUI</a> over its HTTP API
+  (<code>POST /prompt</code> → poll <code>/history/&lt;id&gt;</code> → <code>/view</code>), standard library only and
+  core nodes only. Point it anywhere with <code>--comfyui</code> /
+  <code>REVIEWFORGE_COMFYUI_URL</code>; pick the checkpoint with <code>--image-checkpoint</code> /
+  <code>REVIEWFORGE_IMAGE_CHECKPOINT</code> (default <code>sd_xl_base_1.0.safetensors</code>; if the
+  server lacks it, an SDXL checkpoint it has is used and the substitution
+  recorded).</li>
+<li><strong><code>DiffusersScriptBackend</code></strong> (optional) — your own local <code>diffusers</code> worker
+  script, via <code>REVIEWFORGE_DIFFUSERS_SCRIPT</code> and <code>--image-backend diffusers</code>.</li>
+</ul>
+<p>If neither is reachable the page is built without imagery and
+<code>provenance.json</code> says why. ReviewForge is written to be a polite guest on a
+shared ComfyUI: it queues the whole image set at once (so it renders as one
+block instead of waiting behind every job that arrives in between), treats a
+missed status poll from a busy server as a hiccup rather than a failure,
+withdraws its own queued prompt when it gives up on it (never touching anyone
+else's job), and notices within seconds if a restart dropped the queue, then
+retries that image once. Allow for queueing with <code>--image-timeout</code>.</p>
+<p><strong>Privacy.</strong> Anything <code>provenance.json</code> records about the machines involved is
+minimal: an LLM or ComfyUI endpoint is recorded only if it is a loopback
+address (otherwise just "non-local endpoint"), the server's checkpoint list is
+not recorded, and only the <em>number</em> of compute devices is noted.</p>
+<h2>Legal pages</h2>
+<p>Many jurisdictions require a business website to carry a legal notice and a
+privacy policy. Supply them as text or as URLs:</p>
+<pre><code class="language-json">&quot;country&quot;: &quot;DE&quot;,
+&quot;legal&quot;: {
+  &quot;impressum&quot;: &quot;Muster Sanitär GmbH\nMusterstraße 1\n10115 Berlin\n...&quot;,
+  &quot;privacy&quot;: &quot;https://example.com/datenschutz&quot;
+}
+</code></pre>
+<p>Text is rendered in a section at the foot of the page; URLs are linked. The
+footer links read <strong>Impressum / Datenschutz</strong> for Germany and <strong>Legal notice /
+Privacy</strong> elsewhere.</p>
+<ul>
+<li><strong><code>country: "DE"</code> without both an Impressum and a privacy policy is a hard
+  error</strong> — the build stops and writes nothing.</li>
+<li>Other EU/EEA countries missing either get a warning (printed, and recorded in
+  <code>provenance.json</code>).</li>
+<li>ReviewForge writes no legal text for you and gives no legal advice. Also note
+  that a static page with no forms, cookies, fonts or third-party scripts — which
+  is what ReviewForge emits — keeps the privacy policy simple, but your hosting
+  provider's access logs still count. If you enable the optional lead widget, the page does collect personal data; see <a href="#lead-capture-and-booking-optional">Lead capture and booking</a>.</li>
+</ul>
+<h2>Lead capture and booking (optional)</h2>
+<p>With a <code>leads</code> block in <code>business.json</code>, the page gets a small self-contained chat widget (<code>chat.js</code>, vanilla JS, no dependencies, no CDN, no cookies, no trackers, under 15 KB) behind a floating "Request a callback" button, plus a plain no-JavaScript form in the contact section that posts to the same place. Without <code>leads</code>, nothing changes: no script, no form.</p>
+<p>The JSON for the <code>leads</code> block is:</p>
+<pre><code class="language-json">{
+  &quot;endpoint&quot;: &quot;https://leads.example.com/lead&quot;,
+  &quot;email&quot;: &quot;office@example.com&quot;,
+  &quot;callback_windows&quot;: [&quot;Morning&quot;, &quot;Afternoon&quot;, &quot;Evening&quot;]
+}
+</code></pre>
+<p>And the rules:
+- <code>endpoint</code> must be https (http only for 127.0.0.1/localhost testing) and receives a JSON POST;
+- <code>email</code> is the mailto fallback;
+- at least one of the two is required;
+- <code>callback_windows</code> default to Morning/Afternoon/Evening (max 6).</p>
+<p>The <code>booking</code> block is optional, needs <code>leads</code>, and has:
+- <code>provider</code>: <code>calcom</code>, <code>google</code> or <code>calendly</code>;
+- <code>url</code>: must be https and on the provider's own domain (cal.com, calendly.com, calendar.app.google / calendar.google.com) -- a self-hosted cal.com needs <code>"self_hosted": true</code>.</p>
+<p>The conversation proceeds as follows:
+1. Service (the page's service titles + "Something else")
+2. Name
+3. Phone (required)
+4. Email (optional)
+5. "Call me back" with a time window or "Book a time"
+6. Consent checkbox
+7. Summary
+8. Send</p>
+<p>Honesty: the widget's header says "Automated assistant" (EU AI Act Art. 50 transparency) and it never claims to be a person. Its text is fixed; it never states prices, availability, response times or anything not in business.json. The confirmation is neutral: "Thanks, <business> has your request." Booking slots come only from the provider's page; ReviewForge never shows or invents availability.</p>
+<p>"Book a time" opens the provider page in a new tab, prefilled where the provider supports it (cal.com: name, email, notes; Calendly: name, email; Google appointment schedules: no prefill). The request is also sent as a lead.</p>
+<p>Delivery:
+- A fetch() POST of JSON with the fields <code>name</code>, <code>phone</code>, <code>email</code>, <code>service</code>, <code>callback_window</code>, <code>booking_provider</code>, <code>message</code>, <code>consent</code>, <code>page_url</code>, <code>ts</code> (plus a honeypot field and the time taken, used for spam filtering);
+- If the POST fails and an email is configured, a prefilled mailto: link is offered;
+- The phone (tel:) link is always shown.</p>
+<p>Accessibility:
+- Keyboard reachable launcher
+- role="dialog" with focus trap
+- Esc closes
+- aria-live transcript
+- respects prefers-reduced-motion
+- full-height sheet on phones
+- themed only through the page's CSS custom properties (--brand, --brand-dark, --accent, --bg, --surface, --ink, --muted, --border, --radius)</p>
+<h3>Receiving leads: reviewforge serve-leads</h3>
+<pre><code class="language-bash">reviewforge serve-leads --origin https://www.example.com --db leads.sqlite3 --require-consent
+reviewforge serve-leads --db leads.sqlite3 --export-csv leads.csv
+</code></pre>
+<p>The <code>serve-leads</code> receiver:
+- Uses only the standard library;
+- Binds 127.0.0.1:8787 by default (put it behind your TLS reverse proxy at the <code>endpoint</code> URL);
+- Accepts JSON and the no-JS form;
+- CORS allowlist of the site origin(s) via --origin;
+- Per-IP rate limit (default 5 per 10 minutes);
+- Honeypot and too-fast submissions are silently dropped;
+- Requests over 8 KB are refused;
+- Leads go into a SQLite file;
+- <code>--export-csv</code> writes them out;
+- Optional email notification through SMTP configured only by environment variables (REVIEWFORGE_SMTP_HOST, _PORT, _USER, _PASSWORD, _FROM, _TO, _STARTTLS) -- credentials are never written to disk or logged.</p>
+<p>Any other endpoint that accepts the same JSON works too (a form backend, your own server).</p>
+<h3>Privacy</h3>
+<p>What is collected:
+- Only what the visitor types: name, phone, optional email, the service picked, callback window or booking choice, an optional message, the consent answer, the page URL and a timestamp.</p>
+<p>Where it goes:
+- Only to the endpoint and/or email address in business.json -- ReviewForge itself receives nothing;
+- The booking provider receives only what is prefilled into its URL once the visitor opens it, under the provider's own privacy terms.</p>
+<p>The <code>serve-leads</code> receiver stores no IP addresses:
+- IPs are held in memory only for rate limiting;
+- The BUSINESS is the data controller and must mention the form, the receiver/host and the booking provider in its privacy policy, decide how long to keep leads, and delete them on request;</p>
+<p>Consent rule:
+- The checkbox is always shown;
+- It links the privacy policy when there is one;
+- It is REQUIRED when country is "DE" or a privacy policy is supplied (use --require-consent on the receiver for such sites).</p>
+<p>No legal advice.</p>
+<h2>Before you publish</h2>
+<p>Copy is machine-drafted and <strong>must be reviewed by a person before the site goes
+live.</strong> A short checklist:</p>
+<ol>
+<li><strong>Read every sentence</strong> of the hero, services and about text against what the
+   business actually does. Remove any service it does not offer and any
+   adjective you cannot stand behind. Check <code>provenance.json</code> →
+   <code>rejected_claims</code> to see what the model tried to say.</li>
+<li><strong>Reviews:</strong> confirm the business has the right to republish each one, that
+   none was edited, and that the selection is fair (not just the top few).</li>
+<li><strong>Rating:</strong> if the hero shows a platform rating, check it matches the
+   platform today.</li>
+<li><strong>Offers:</strong> confirm <code>offers_free_estimates</code> is right. Phone number, hours and
+   service area are correct.</li>
+<li><strong>Images:</strong> every photo really is the business's own work (or is clearly
+   labelled illustrative); no faces, addresses or plates of customers without
+   consent. Replace generated placeholders with real photos as soon as possible.</li>
+<li><strong>Legal:</strong> Impressum / privacy policy present where required.</li>
+<li><strong>Ownership:</strong> the business should own its <strong>domain</strong> and its <strong>hosting</strong>
+   account (or at least have the login), so the site is not held hostage by
+   whoever built it. The output is plain static files; any static host works.</li>
+</ol>
+<h2>Design</h2>
+<p>The default design (<code>--theme astra</code>) is an editorial one-page layout: a large
+brand-colour hero panel (paired with the business's photo when it has one, a
+spacious typographic hero when it does not), service cards, a gallery of the
+business's own photos only, full verbatim reviews with a numeric average and
+its stated basis, an about block, a contact panel and, on phones, a fixed call
+bar. System fonts only; no JavaScript unless the lead widget is enabled.</p>
+<p>Colours are CSS custom properties. The palette is picked from the business
+category:</p>
+<table>
+<thead>
+<tr>
+<th>Palette</th>
+<th>Picked for categories mentioning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>roofing</code> (terracotta and limestone)</td>
+<td>roof, gutter, shingle, Dachdecker</td>
+</tr>
+<tr>
+<td><code>plumbing</code> (deep teal and mineral)</td>
+<td>plumb, drain, sewer, water heater, heating, HVAC, Sanitär</td>
+</tr>
+<tr>
+<td><code>electrical</code> (bronze and soft voltage yellow)</td>
+<td>electric, solar, lighting, Elektriker</td>
+</tr>
+<tr>
+<td><code>landscaping</code> (forest and pale leaf)</td>
+<td>landscaping, lawn, garden, tree, yard</td>
+</tr>
+<tr>
+<td><code>cleaning</code> (slate blue and porcelain)</td>
+<td>cleaning, maid, janitorial, pressure washing, carpet, Reinigung</td>
+</tr>
+<tr>
+<td><code>auto</code> (oxblood plum and warm alloy)</td>
+<td>auto, car, mechanic, tire, collision, Kfz</td>
+</tr>
+</tbody>
+</table>
+<p>Anything else gets the neutral <code>cleaning</code> palette. Set <code>"palette"</code> in
+<code>business.json</code> to choose one explicitly. Every listed text/background pair
+meets WCAG AA (4.5:1). The original design is still available with
+<code>--theme classic</code>.</p>
+<h2>Install</h2>
+<p>Pure standard library at runtime — no third-party dependencies. Python 3.10+.</p>
+<pre><code class="language-bash">pip install -e .           # installs the `reviewforge` command
+pip install -e &quot;.[test]&quot;   # + pytest for the test suite
+</code></pre>
+<h2>Usage</h2>
+<pre><code class="language-bash"># Preferred: the business's own photos, listed in business.json
+reviewforge build --input samples/business-with-photos.json --out out-photos/
+
+# No photos? Generic illustrative placeholders from a local ComfyUI
+reviewforge build -i samples/business.json -o out/ --images illustrative
+
+# Never show imagery the business did not supply
+reviewforge build -i samples/business.json -o out/ --images own-only
+
+# Check the LLM endpoint and the image backend
+reviewforge check
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--input</code> / <code>-i</code></td>
+<td>—</td>
+<td>path to the business JSON</td>
+</tr>
+<tr>
+<td><code>--out</code> / <code>-o</code></td>
+<td>—</td>
+<td>output directory</td>
+</tr>
+<tr>
+<td><code>--model</code></td>
+<td><code>qwen2.5-coder:32b</code></td>
+<td>Ollama model for copy generation</td>
+</tr>
+<tr>
+<td><code>--endpoint</code></td>
+<td><code>http://localhost:11434</code></td>
+<td>Ollama base URL</td>
+</tr>
+<tr>
+<td><code>--timeout</code></td>
+<td><code>120</code></td>
+<td>LLM request timeout (seconds)</td>
+</tr>
+<tr>
+<td><code>--theme</code></td>
+<td><code>astra</code></td>
+<td>page design: <code>astra</code> | <code>classic</code> (see <a href="#design">Design</a>)</td>
+</tr>
+<tr>
+<td><code>--images</code></td>
+<td><code>auto</code></td>
+<td><code>auto</code> | <code>own-only</code> | <code>illustrative</code> | <code>off</code></td>
+</tr>
+<tr>
+<td><code>--image-backend</code></td>
+<td><code>auto</code></td>
+<td><code>auto</code> | <code>comfyui</code> | <code>diffusers</code></td>
+</tr>
+<tr>
+<td><code>--comfyui</code></td>
+<td><code>http://127.0.0.1:8188</code></td>
+<td>ComfyUI base URL</td>
+</tr>
+<tr>
+<td><code>--image-checkpoint</code></td>
+<td><code>sd_xl_base_1.0.safetensors</code></td>
+<td>checkpoint to generate with</td>
+</tr>
+<tr>
+<td><code>--service-images</code></td>
+<td><code>3</code></td>
+<td>how many illustrative service images to make</td>
+</tr>
+<tr>
+<td><code>--image-seed</code></td>
+<td>fixed</td>
+<td>seed, for reproducible imagery</td>
+</tr>
+<tr>
+<td><code>--image-timeout</code></td>
+<td><code>1800</code></td>
+<td>seconds to wait for one generated image</td>
+</tr>
+</tbody>
+</table>
+<p><code>--images auto</code> uses the business's photos if it has any and generates
+placeholders only if it supplied none; it does not contact an image backend
+when photos are present. If the LLM is unreachable, the deterministic template
+is used and the build still succeeds. For any <strong>qwen3</strong> model, <code>think:false</code> is
+sent automatically (otherwise it returns empty output).</p>
+<h3>Input format (<code>business.json</code>)</h3>
+<pre><code class="language-jsonc">{
+  &quot;name&quot;: &quot;Summit Ridge Roofing&quot;,
+  &quot;category&quot;: &quot;Roofing Contractor&quot;,
+  &quot;city&quot;: &quot;Asheville, NC&quot;,
+  &quot;phone&quot;: &quot;(828) 555-0147&quot;,
+  &quot;website&quot;: &quot;https://example.com&quot;,              // optional
+  &quot;hours&quot;: &quot;Mon-Fri 7:30am-6pm&quot;,                 // optional
+  &quot;offers_free_estimates&quot;: false,                // optional, default false
+  &quot;rating_summary&quot;: {                            // optional
+    &quot;average&quot;: 4.6, &quot;count&quot;: 40, &quot;platform&quot;: &quot;Google&quot;
+  },
+  &quot;country&quot;: &quot;US&quot;,                               // optional, ISO 3166-1 alpha-2
+  &quot;legal&quot;: { &quot;impressum&quot;: &quot;...&quot;, &quot;privacy&quot;: &quot;https://...&quot; },  // optional*
+  &quot;logo&quot;: { &quot;src&quot;: &quot;photos/logo.png&quot;, &quot;alt&quot;: &quot;Summit Ridge Roofing logo&quot; },
+  &quot;photos&quot;: [                                    // optional, strongly preferred
+    { &quot;src&quot;: &quot;photos/roof-1.jpg&quot;,
+      &quot;role&quot;: &quot;hero&quot;,                            // optional
+      &quot;alt&quot;: &quot;New architectural shingles on a two-storey home&quot;,
+      &quot;caption&quot;: &quot;Full tear-off and re-shingle in West Asheville&quot;,
+      &quot;attribution&quot;: &quot;Photo: J. Smith&quot; }         // optional credit line
+  ],
+  &quot;reviews&quot;: [
+    { &quot;author&quot;: &quot;Marcus D.&quot;, &quot;rating&quot;: 5, &quot;text&quot;: &quot;...&quot;,
+      &quot;date&quot;: &quot;March 2026&quot;,                      // optional
+      &quot;source_url&quot;: &quot;https://...&quot; }              // optional, kept in provenance
+  ],
+  &quot;leads&quot;: { &quot;endpoint&quot;: &quot;https://...&quot;, &quot;email&quot;: &quot;office@...&quot; },  // optional
+  &quot;booking&quot;: { &quot;provider&quot;: &quot;calcom&quot;, &quot;url&quot;: &quot;https://cal.com/...&quot; }, // optional
+  &quot;palette&quot;: &quot;plumbing&quot;,                         // optional design palette override
+}
+</code></pre>
+<p>* required (both keys) when <code>country</code> is <code>"DE"</code>.</p>
+<p>Required business fields: <code>name</code>, <code>category</code>, <code>city</code>, <code>phone</code>. Required per
+review: <code>author</code>, <code>rating</code> (0–5), <code>text</code>. Required per photo: <code>src</code> (a local
+path, absolute or relative to the JSON file, or an <code>http(s)</code> URL that is
+referenced, never downloaded). Missing optional fields are omitted, never
+invented; a malformed review, rating summary or photo entry is rejected loudly.</p>
+<h3>Output</h3>
+<ul>
+<li><code>index.html</code> — semantic, responsive, no JavaScript (unless the optional lead widget is enabled), no trackers, no external
+  fonts or CDNs; skip link, landmarks, <code>tel:</code> links, focus styles (the classic
+  theme also has a dark mode).
+  The <code>provenance.json</code> record is embedded too.</li>
+<li><code>style.css</code> — the Astra stylesheet followed by the business's trade palette
+  as CSS custom properties (or the classic stylesheet with <code>--theme classic</code>).</li>
+<li><code>chat.js</code> — only when <code>leads</code> is configured: the self-contained lead widget (its CSS is inlined in <code>index.html</code>).</li>
+<li><code>images/</code> — staged copies of supplied photos and/or generated placeholders,
+  metadata stripped.</li>
+<li><code>provenance.json</code> — copy source and every attempt, rejected claims, which
+  reviews became testimonials (with <code>source_url</code>), the basis of the displayed
+  rating, legal-page status, and every image with its origin, illustrative
+  flag, alt text, and (if generated) prompt and seed.</li>
+</ul>
+<h2>Samples</h2>
+<p>Both sample businesses are <strong>fictional</strong> — invented names, made-up reviews,
+<code>555</code> phone numbers and <code>.example</code> domains.</p>
+<ul>
+<li><code>samples/business.json</code> → <code>out/</code>: <strong>Summit Ridge Roofing</strong>, reviews only,
+  built with <code>--images illustrative</code> to show the placeholder path (the
+  footer discloses the generated imagery). No <code>rating_summary</code>, so the hero
+  shows the average of the reviews shown.</li>
+<li><code>samples/business-with-photos.json</code> → <code>out-photos/</code>: <strong>Blue Line Plumbing</strong>,
+  the supplied-photos path (hero, gallery, logo, captions, a <code>rating_summary</code>), plus a <code>leads</code> block and a placeholder cal.com <code>booking</code> link to show the chat widget.
+  Its photos are <strong>openly licensed stand-ins from Wikimedia Commons</strong>, not
+  photographs of any plumber's work, and each is credited on the page:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Author</th>
+<th>Licence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bathroom-rough-in.jpg</code></td>
+<td>KVDP</td>
+<td>Public domain</td>
+<td><a href="https://commons.wikimedia.org/wiki/File:ShowerInstallation.JPG">File:ShowerInstallation.JPG</a></td>
+</tr>
+<tr>
+<td><code>pex-supply-line.jpg</code></td>
+<td>Tomwsulcer</td>
+<td>CC0 1.0</td>
+<td><a href="https://commons.wikimedia.org/wiki/File:PEX_pipes_and_valves_in_basement_ceiling_for_exterior_water_spigot.jpg">File:PEX pipes and valves in basement ceiling for exterior water spigot.jpg</a></td>
+</tr>
+<tr>
+<td><code>water-heater.jpg</code></td>
+<td>Mattes</td>
+<td>Public domain</td>
+<td><a href="https://commons.wikimedia.org/wiki/File:Water_heater_bathroom.JPG">File:Water heater bathroom.JPG</a></td>
+</tr>
+<tr>
+<td><code>isolating-valve.jpg</code></td>
+<td>Mike1024</td>
+<td>Public domain</td>
+<td><a href="https://commons.wikimedia.org/wiki/File:Compression_fitting_isolating_valve_15mm_screwdriver_turn.jpg">File:Compression fitting isolating valve 15mm screwdriver turn.jpg</a></td>
+</tr>
+</tbody>
+</table>
+<p>The logo is a simple mark drawn for the fictional business.</p>
+<p>Both sample builds were produced with <code>qwen3:30b-a3b-instruct-2507-q4_K_M</code> through
+Ollama. The
+<code>preview.png</code> in each output folder is a full-page screenshot.</p>
+<h2>Tests</h2>
+<pre><code class="language-bash">pytest -q
+</code></pre>
+<p>The suite runs offline. It covers: input parsing and its refusals; the claim
+audit (the full vocabulary, support from reviews, "free" gating, the
+retry-then-fallback path, and the fallback passing its own audit across
+categories); footer and testimonial wording; the rating basis; legal-page
+handling including the German hard stop; the footer disclosure for generated
+imagery; metadata stripping for PNG and JPEG; the image honesty rules (gallery
+exclusion, caption stripping, unforgeable <code>is_business_own</code>); the ComfyUI
+backend's failure modes against a local fake server; and a check that no
+Places / key-in-URL code remains. <code>tests/conftest.py</code> points the image backend
+at an unroutable address so no test can start a real GPU render.</p>
+<p>The lead widget is covered too: config validation, booking-URL prefill parity between the Python and JavaScript implementations (run with node when it is installed), the widget appearing only when <code>leads</code> is set, the "Automated assistant" label, the consent rule, and the <code>serve-leads</code> receiver (valid input, honeypot, rate limit, size cap and CORS) on an ephemeral local port.</p>
+<p>The page designs are covered as well: Astra is the default and classic stays selectable, the category-to-palette mapping and the <code>palette</code> override, the palette landing last in <code>style.css</code>, the layout's landmarks and their order, and the chat widget sitting inside the new layout.</p>
+<h2>License</h2>
+<p>MIT — see <a href="https://github.com/warboy176/reviewforge/blob/main/LICENSE">LICENSE</a>.</p>
+</article>
+</main>
+<footer><a href="https://github.com/warboy176/reviewforge">warboy176/reviewforge on GitHub</a>&middot;<a href="https://warboy176.github.io/">All projects</a>&middot;<a href="https://github.com/warboy176">GitHub profile</a></footer>
+</body>
+</html>
